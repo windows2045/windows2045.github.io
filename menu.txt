@@ -1,0 +1,21 @@
+@echo off
+color f0
+title Application Launcher - Victor Azula
+:menu
+cls
+echo =====================================
+echo         MAIN MENU 
+echo =====================================
+echo [1] Jobs at the City
+echo [2] Google
+echo [3] Weather (hourly)
+echo [4] Exit
+echo =====================================
+set /p choice="Select an option (1-4):"
+
+if "%choice%"=="1" start jobs & goto menu
+if "%choice%"=="2" start g & goto menu
+if "%choice%"=="3" start hourly & goto menu
+if "%choice%"=="4" exit
+
+goto menu
