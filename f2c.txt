@@ -1,0 +1,30 @@
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+                
+        
+        Console.Write("Enter the temperature in Fahrenheit: ");
+        
+        string input = Console.ReadLine();
+        
+        // Safely parse the input to handle decimals and prevent crashing on invalid text
+        if (double.TryParse(input, out double fahrenheit))
+        {
+            // Conversion formula: (F - 32) * 5 / 9
+            double celsius = (fahrenheit - 32) * 5 / 9;
+            
+            // Displays the result rounded to 2 decimal places
+            Console.WriteLine($"\n{fahrenheit}°F is equal to {celsius:F2}°C");
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("\nError: Please enter a valid numerical temperature.");
+            Console.ResetColor();
+        }
+
+    }
+}
